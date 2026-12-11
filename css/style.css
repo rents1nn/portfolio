@@ -324,3 +324,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- video ---------- */
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b1530; box-shadow: 0 18px 40px rgba(20, 20, 20, .18); }
+.sec__body figure + figure { margin-top: 32px; }
