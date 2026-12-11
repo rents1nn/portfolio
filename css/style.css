@@ -253,11 +253,13 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
 .gallery-head small { font-family: var(--f-mono); font-weight: 700; font-size: 14px; letter-spacing: .08em; color: #777; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--gap); align-items: start; }
 
-.pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; margin-top: 48px; }
-.pager a.prev, .pager a.next { display: inline-flex; align-items: center; gap: 18px; font-weight: 600; font-size: 24px; transition: gap .2s; }
-.pager a.next { justify-self: end; }
-.pager a.prev:hover, .pager a.next:hover { gap: 26px; }
-.pager svg { width: 54px; height: 30px; flex: none; }
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; }
+.pg { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; flex: none; cursor: pointer; transition: transform .2s; }
+.pg svg { width: 40px; height: 40px; }
+.pg--side { background: var(--t); color: var(--c); }
+.pg--top { background: none; border: 3px solid var(--t); color: var(--t); }
+.pg:hover { transform: scale(1.08); }
+.pg:focus-visible { outline: 3px solid var(--t); outline-offset: 4px; }
 
 /* ---------- reveal ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
@@ -316,9 +318,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .meta div { flex-direction: column; gap: 6px; }
   .meta dd { text-align: left; font-size: 18px; }
   .gallery { grid-template-columns: 1fr; }
-  .pager { grid-template-columns: 1fr 1fr; }
-  .pager .to-top { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
-  .pager a.prev, .pager a.next { font-size: 16px; }
+  .pg { width: 56px; height: 56px; }
+  .pg svg { width: 32px; height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

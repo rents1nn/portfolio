@@ -11,7 +11,7 @@ if (burger) {
 }
 
 // "Наверх"
-document.querySelectorAll('.to-top').forEach(b =>
+document.querySelectorAll('.to-top, .pg--top').forEach(b =>
   b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })));
 
 // Appear on scroll
