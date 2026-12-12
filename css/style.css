@@ -274,7 +274,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .hero { padding-top: 48px; gap: 72px; }
   .hero__photo { justify-self: center; width: min(360px, 80%); }
   .facts { margin-top: 36px; }
-  .card__body { row-gap: 32px; }
+  .card__body { row-gap: 24px; }
+  .card__media { flex-direction: column-reverse; }
   .card .browser img { height: auto; }
   .socials { height: 240px; }
   .social svg { width: 130px; height: 110px; }
