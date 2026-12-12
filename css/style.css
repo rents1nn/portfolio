@@ -277,7 +277,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .facts { margin-top: 36px; }
   .card__body { row-gap: 24px; }
   .card__media { flex-direction: column-reverse; }
-  .card__desc { padding-right: 88px; }
+  /* description spans 9 of 12 grid columns, leaving the last 3 for the arrow */
+  .card__desc { max-width: calc((100% + var(--gap)) * 9 / 12 - var(--gap)); }
   .card__go { margin-top: -96px; }
   .card .browser img { height: auto; }
   .socials { height: 240px; }
@@ -316,7 +317,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .pg { width: 56px; height: 56px; }
   .pg svg { width: 32px; height: 32px; }
   .card__go { margin-top: -80px; }
-  .card__desc { padding-right: 72px; font-size: 18px; }
+  .card__desc { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
