@@ -140,11 +140,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card__desc { margin-top: 12px; font-size: 16px; line-height: 1.5; opacity: .9; max-width: 480px; }
 .btn-case {
   align-self: flex-start; margin-top: 28px;
-  background: var(--white); color: var(--c);
-  font-weight: 600; font-size: 17px; padding: 16px 30px; border-radius: 999px;
-  transition: transform .2s, box-shadow .2s;
+  background: none; color: #fff; border: 2px solid #fff;
+  font-weight: 600; font-size: 17px; padding: 14px 32px; border-radius: 999px;
+  transition: background .2s, color .2s;
 }
-.btn-case:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(20,20,20,.15); }
+.btn-case:hover { background: #fff; color: var(--c); }
 .card__shot { grid-column: 7 / 13; align-self: start; }
 /* the next folder overlaps 70px: keep 48px visible under the button, as on the last card */
 .card:not(:last-child) .card__body { padding-bottom: calc(48px + 70px); }
