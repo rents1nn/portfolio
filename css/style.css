@@ -55,7 +55,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 9px 14px; border-radius: 999px; transition: background .2s;
 }
 .nav__links a:hover { background: var(--bg); }
-.nav__links a.is-active { background: var(--rose); color: #fff; }
+.nav__links a.is-active { background: var(--rose); color: var(--blue); }
 .btn-contact {
   font-family: var(--f-mono); font-weight: 700; font-size: 16px; letter-spacing: .04em;
   background: var(--ink); color: var(--white);
@@ -92,7 +92,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sel {
   position: relative; display: inline-block;
   font-family: var(--f-text); font-weight: 600; font-size: 44px; line-height: 1.1;
-  background: var(--sky); color: #fff; padding: 2px 14px 6px;
+  background: var(--sky); color: var(--ink); padding: 2px 14px 6px;
   border-left: 3px solid var(--blue); border-right: 3px solid var(--blue);
 }
 .sel::before, .sel::after { content: ''; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--blue); }
@@ -107,7 +107,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .stat b { font-family: var(--f-head); font-size: 56px; line-height: 1; }
 .stat span { font-weight: 600; font-size: 18px; }
 .stat--rose { background: var(--rose); } .stat--pink { background: var(--pink); } .stat--sky { background: var(--sky); }
-.stat { color: #fff; }
+.stat { color: var(--blue); } .stat--pink { color: #fff; }
 .facts { grid-column: 7 / 13; }
 .label { font-family: var(--f-mono); font-weight: 700; font-size: 15px; letter-spacing: .06em; color: var(--blue); text-transform: uppercase; }
 .edu { list-style: none; margin: 16px 0 28px; display: grid; gap: 16px; }
@@ -196,7 +196,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer__copy { font-family: var(--f-mono); font-size: 13px; color: var(--rose); letter-spacing: .04em; }
 .to-top {
   display: inline-flex; align-items: center; gap: 14px;
-  background: var(--rose); color: #fff; border: 0; cursor: pointer;
+  background: var(--rose); color: var(--blue); border: 0; cursor: pointer;
   font-family: var(--f-mono); font-weight: 700; font-size: 16px; letter-spacing: .06em;
   padding: 8px 28px 8px 8px; border-radius: 999px; transition: transform .2s;
 }
