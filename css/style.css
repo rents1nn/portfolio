@@ -138,14 +138,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card__title { font-family: var(--f-head); font-weight: 700; font-size: 64px; line-height: .95; }
 .card__sub { margin-top: auto; padding-top: 28px; font-weight: 600; font-size: 20px; }
 .card__desc { margin-top: 12px; font-size: 16px; line-height: 1.5; opacity: .9; max-width: 480px; }
-.btn-case {
-  align-self: flex-start; margin-top: 28px;
-  background: none; color: #fff; border: 2px solid #fff;
-  font-weight: 600; font-size: 17px; padding: 14px 32px; border-radius: 999px;
-  transition: background .2s, color .2s;
-}
-.btn-case:hover { background: #fff; color: var(--c); }
-.card__shot { grid-column: 7 / 13; align-self: start; }
+.card__media { grid-column: 7 / 13; display: flex; flex-direction: column; align-items: flex-end; gap: 24px; }
+.card__shot { align-self: stretch; }
 /* the next folder overlaps 70px: keep 48px visible under the button, as on the last card */
 .card:not(:last-child) .card__body { padding-bottom: calc(48px + 70px); }
 .card:hover .browser { transform: translateY(-6px) rotate(-.5deg); }
@@ -276,7 +270,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .burger { display: block; }
   .btn-contact { display: none; }
   .hero, .about__row, .card__body, .case__head, .contacts { grid-template-columns: 1fr; }
-  .hero__text, .hero__photo, .stats, .facts, .card__text, .card__shot, .case__intro, .meta, .socials, .form { grid-column: 1 / -1; }
+  .hero__text, .hero__photo, .stats, .facts, .card__text, .card__media, .case__intro, .meta, .socials, .form { grid-column: 1 / -1; }
   .hero { padding-top: 48px; gap: 72px; }
   .hero__photo { justify-self: center; width: min(360px, 80%); }
   .facts { margin-top: 36px; }
