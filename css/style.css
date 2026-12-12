@@ -135,10 +135,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding-top: 44px; padding-bottom: 48px;
   box-shadow: 0 -10px 30px rgba(20, 20, 20, .08);
 }
-.card__text { grid-column: 1 / 6; display: flex; flex-direction: column; }
-.card__title { font-family: var(--f-head); font-weight: 700; font-size: 64px; line-height: .95; }
+.card__text { grid-column: 1 / 6; display: flex; flex-direction: column; container-type: inline-size; }
+/* one line always: sized so the longest name («Неожиданный поворот», ~9.75em wide) fits the column */
+.card__title { font-family: var(--f-head); font-weight: 700; font-size: min(52px, 100cqi / 9.9); line-height: 1; white-space: nowrap; }
 .card__sub { margin-top: auto; padding-top: 28px; font-weight: 600; font-size: 20px; }
-.card__desc { margin-top: 12px; font-size: 16px; line-height: 1.5; opacity: .9; max-width: 480px; }
+.card__desc { margin-top: 12px; font-size: 20px; line-height: 1.45; opacity: .9; max-width: 500px; }
 .card__media { grid-column: 7 / 13; display: flex; flex-direction: column; align-items: flex-end; gap: 24px; }
 .card__shot { align-self: stretch; }
 /* the next folder overlaps 70px: keep 48px visible under the button, as on the last card */
@@ -261,7 +262,6 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
 /* ---------- responsive ---------- */
 @media (max-width: 1200px) {
   .float-folder--2 { left: -50px; }
-  .card__title { font-size: 52px; }
 }
 @media (max-width: 1024px) {
   .page { padding: 16px 20px 32px; }
@@ -277,6 +277,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .facts { margin-top: 36px; }
   .card__body { row-gap: 24px; }
   .card__media { flex-direction: column-reverse; }
+  .card__desc { padding-right: 88px; }
+  .card__go { margin-top: -96px; }
   .card .browser img { height: auto; }
   .socials { height: 240px; }
   .social svg { width: 130px; height: 110px; }
@@ -300,7 +302,6 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .card { margin-top: -60px; }
   .card:not(:last-child) .card__body { padding-bottom: calc(48px + 60px); }
   .card__tab { width: 160px; }
-  .card__title { font-size: 44px; }
   .form { padding: 28px 20px; }
   .form__row { grid-template-columns: 1fr; }
   .field--wide { grid-column: auto; }
@@ -314,6 +315,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .gallery { grid-template-columns: 1fr; }
   .pg { width: 56px; height: 56px; }
   .pg svg { width: 32px; height: 32px; }
+  .card__go { margin-top: -80px; }
+  .card__desc { padding-right: 72px; font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
