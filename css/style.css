@@ -249,7 +249,6 @@ figure img { width: 100%; }
 figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; font-size: 14px; letter-spacing: .06em; }
 .sec--gallery { display: block; }
 .gallery-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 32px; }
-.gallery-head small { font-family: var(--f-mono); font-weight: 700; font-size: 14px; letter-spacing: .08em; color: #777; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--gap); align-items: start; }
 
 .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; }
