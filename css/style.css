@@ -237,7 +237,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sec:first-child { padding-top: 0; }
 .sec:last-child { border-bottom: 0; padding-bottom: 0; }
 .sec__head { grid-column: 1 / 4; }
-.sec__num { display: block; font-family: var(--f-mono); font-weight: 700; font-size: 15px; color: var(--blue); margin-bottom: 10px; }
 .sec .sel { font-size: 36px; }
 .sec__body { grid-column: 4 / 11; font-size: 24px; line-height: 1.5; }
 .sec__body p + figure, .sec__body p + .nums { margin-top: 28px; }
