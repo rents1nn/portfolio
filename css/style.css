@@ -71,7 +71,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero__name { font-family: var(--f-head); font-weight: 700; font-size: clamp(64px, 9vw, 130px); line-height: .88; text-transform: uppercase; }
 .hero__name span { display: block; color: var(--pink); }
 .hero__bio { margin-top: 32px; font-size: 20px; line-height: 1.5; max-width: 560px; }
-.hero__photo { grid-column: 8 / 13; justify-self: end; position: relative; width: 400px; max-width: 100%; }
+/* the WEB folder (52px overhang) is the right edge of the composition, so it lands on the grid edge */
+.hero__photo { grid-column: 8 / 13; justify-self: end; position: relative; width: 400px; max-width: calc(100% - 52px); margin-right: 52px; }
+/* the display font's capital Е has ~.054em side bearing: pull it back to the grid edge */
+.hero__name { margin-left: -.054em; }
 .photo-frame { position: relative; background: var(--sky); padding: 10px; border: 2px solid var(--blue); }
 .photo-frame img { width: 100%; height: auto; aspect-ratio: 380 / 460; object-fit: cover; object-position: 40% center; }
 .handle { position: absolute; width: 10px; height: 10px; background: var(--white); border: 1.5px solid var(--blue); }
@@ -280,7 +283,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .card__shot { align-items: flex-start; justify-content: flex-start; }
   .hero__text, .hero__photo, .stats, .facts, .case__intro, .meta { grid-column: 1 / -1; }
   .hero { padding-top: 48px; gap: 72px; }
-  .hero__photo { justify-self: center; width: min(360px, 80%); }
+  .hero__photo { justify-self: center; width: min(360px, 80%); margin-right: 0; }
   .facts { margin-top: 36px; }
   .paper { padding: 40px 32px; }
   .sec { grid-template-columns: 1fr; row-gap: 20px; }
