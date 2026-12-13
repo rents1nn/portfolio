@@ -101,9 +101,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sel::after { right: calc(var(--dot, 16px) / -2 - 1.5px); bottom: calc(var(--dot, 16px) / -2); }
 
 /* ---------- skills ---------- */
-.skills { position: relative; margin-top: 52px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); background: var(--rose); color: var(--ink); border-radius: 28px 0 28px 28px; padding-top: 48px; padding-bottom: 56px; scroll-margin-top: 110px; filter: drop-shadow(0 -10px 30px rgba(20, 20, 20, .08)); }
+.skills { position: relative; margin-top: 52px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); background: var(--rose); color: var(--ink); border-radius: 28px 0 28px 28px; padding-top: 40px; padding-bottom: 40px; scroll-margin-top: 110px; filter: drop-shadow(0 -10px 30px rgba(20, 20, 20, .08)); }
 /* folder tab on the right, like the project folders; the drop-shadow above outlines tab and body as one folder */
 .skills::before { content: ''; position: absolute; right: 0; bottom: calc(100% - 1px); width: 20%; height: 40px; background: var(--rose); border-radius: 18px 18px 0 0; }
+.skills + .skills { margin-top: 72px; }
+/* the second micro-folder has its tab on the left */
+.skills--lists { border-radius: 0 28px 28px 28px; }
+.skills--lists::before { right: auto; left: 0; }
 .skills__grid { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: var(--gap); row-gap: 48px; }
 .skill { grid-column: span 2; background: var(--white); border-radius: 20px; padding: 24px 24px 28px; }
 .skill--list { grid-column: span 2; background: none; padding: 0; border-radius: 0; }
@@ -166,7 +170,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   /* row 1: big title across the folder; row 2: text bottom-left, screenshot centred on the right */
   display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto 1fr; column-gap: var(--gap); row-gap: 32px;
   padding-top: 40px; padding-bottom: 48px; container-type: inline-size;
-  box-shadow: 0 -10px 30px rgba(20, 20, 20, .08);
+  box-shadow: 0 -14px 18px -16px rgba(20, 20, 20, .16); /* shadow only above the folder, none on the sides */
 }
 /* project name in the same «selection» frame as the section headings; coloured box (sky, or rose on the sky folder), black text, black frame so it reads on every folder.
    One line always: «Неожиданный поворот» incl. padding is ~11.6em wide */
