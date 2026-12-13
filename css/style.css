@@ -99,6 +99,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sel::before { left: calc(var(--dot, 16px) / -2 - 1.5px); top: calc(var(--dot, 16px) / -2); }
 .sel::after { right: calc(var(--dot, 16px) / -2 - 1.5px); bottom: calc(var(--dot, 16px) / -2); }
 
+/* ---------- skills ---------- */
+.skills { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); background: var(--white); border-radius: 28px; padding-top: 48px; padding-bottom: 56px; scroll-margin-top: 110px; }
+.skills__label { grid-column: 1 / 4; font-family: var(--f-mono); font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; padding-top: 6px; }
+.skills__grid { grid-column: 4 / 13; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--gap) * 2); row-gap: 36px; }
+.skill h3 { font-weight: 600; font-size: 22px; }
+.skill h3 span { font-family: var(--f-mono); font-size: 16px; color: var(--blue); margin-right: 6px; }
+.skill p { margin-top: 8px; font-size: 18px; line-height: 1.45; opacity: .85; }
+.skills__big { font-family: var(--f-head); font-weight: 700; font-size: 44px !important; line-height: 1; text-transform: uppercase; color: var(--blue); }
+.skill--list { margin-top: 16px; }
+.skill ul { list-style: none; margin-top: 14px; font-size: 18px; line-height: 1.6; }
 /* ---------- about ---------- */
 .about { background: var(--white); border-radius: 28px; padding-top: 40px; padding-bottom: 48px; scroll-margin-top: 110px; }
 .about__row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: 36px; align-items: start; }
@@ -156,7 +166,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card__text { grid-column: 1 / 6; align-self: end; display: flex; flex-direction: column; align-items: flex-start; }
 .card__sub {
   font-family: var(--f-mono); font-weight: 700; font-size: 14px; letter-spacing: .06em;
-  border: 2px solid currentColor; border-radius: 16px; padding: 8px 16px; line-height: 1.4;
+  align-self: stretch; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 12px 0; line-height: 1.4; text-align: left;
 }
 .card__desc { margin-top: 20px; font-size: 20px; line-height: 1.45; }
 .btn-case {
@@ -293,6 +303,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .nav.is-open .nav__links { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: calc(100% + 8px); background: var(--white); border-radius: 20px; padding: 12px; box-shadow: 0 12px 30px rgba(20,20,20,.12); }
   .burger { display: block; }
   .btn-contact { display: none; }
+  .skills__label, .skills__grid { grid-column: 1 / -1; }
+  .skills__grid { margin-top: 28px; }
   .hero, .about__row, .card__body, .case__head, .contacts { grid-template-columns: 1fr; }
   .contacts__info { padding: 40px 32px; }
   .form { margin-left: 0; padding: 40px 32px; }
@@ -318,7 +330,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .float-folder svg { width: 60px; height: 48px; }
   .float-folder--1 { left: -30px; } .float-folder--2 { left: -40px; } .float-folder--3 { right: -26px; }
   .sel { font-size: 32px; }
-  .stats, .nums { grid-template-columns: 1fr; }
+  .stats, .nums, .skills__grid { grid-template-columns: 1fr; }
+  .skills__big { font-size: 34px !important; }
   .stat, .num { min-height: 0; gap: 12px; }
   .card__tab { height: 44px; border-radius: 12px 12px 0 0; }
   .stack { --stick: 88px; }
