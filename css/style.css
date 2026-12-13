@@ -134,6 +134,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   height: calc(100vh - var(--stick)); height: calc(100svh - var(--stick));
   display: flex; flex-direction: column;
 }
+/* a pause before the next folder slides in */
+.card + .card { margin-top: 60vh; }
 .card__tab {
   --tw: calc((100% - 4 * 12px) / 5);
   flex: none; width: var(--tw); height: 52px; background: var(--c); border-radius: 18px 18px 0 0;
@@ -155,15 +157,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card__desc { margin-top: 12px; font-size: 20px; line-height: 1.45; opacity: .9; max-width: calc((100% + var(--gap)) * 9 / 12 - var(--gap)); }
 .card__media { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 24px; min-height: 0; }
 .card__go { margin-top: -96px; }
-.card__shot { align-self: stretch; flex: 1; min-height: 0; display: flex; }
-.card .browser { flex: 1; display: flex; flex-direction: column; }
+.card__shot { align-self: stretch; flex: 1; min-height: 0; container-type: size; }
+/* the whole screenshot stays visible: as wide as the folder allows, never taller than the space left (30px = browser bar) */
+.card .browser { width: min(100cqw, (100cqh - 30px) * var(--r, 2)); }
 
 .browser { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(20, 20, 20, .18); transition: transform .35s; }
 .browser__bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 14px; background: #fff; border-bottom: 1px solid #eee; }
 .browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; }
 .browser__bar i:nth-child(2) { background: #FEBC2E; } .browser__bar i:nth-child(3) { background: #28C840; }
 .browser__bar s { flex: 0 1 280px; height: 12px; margin: 0 auto; border-radius: 6px; background: #EEE; }
-.card .browser img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: left top; }
+.card .browser img { display: block; width: 100%; height: auto; }
 
 /* ---------- contacts ---------- */
 .contacts { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: center; margin-top: 120px; min-height: 420px; }
