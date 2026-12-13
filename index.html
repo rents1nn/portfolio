@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612131232">
+<link rel="stylesheet" href="css/style.css?v=202612131234">
 </head>
 <body>
 <div class="page">
@@ -124,22 +124,22 @@
   </div>
 </section>
 
-<section class="contacts inner" id="contacts">
-  <div class="socials">
-    <a class="social social--vk" href="https://vk.com/" target="_blank" rel="noopener"><svg viewBox="0 0 180 150" aria-hidden="true"><path d="M8 18a10 10 0 0 1 10-10h40l12 12h92a10 10 0 0 1 10 10v100a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10z" fill="#203F9A"/><rect x="24" y="26" width="132" height="50" rx="3" fill="#fff"/><path d="M4 50a10 10 0 0 1 10-10h152a10 10 0 0 1 10 10l-6 88a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#4E7CB2"/><rect x="66" y="66" width="48" height="48" rx="12" fill="#fff"/><path d="M75 79h6c.6 6 3 9.5 5 10.3V79h5.6v5.8c2-.2 4.2-2.7 5-5.8H102c-.8 4-3.5 7-5.4 8.2 1.9.9 5 3.3 6.2 7.8h-6.1c-1-2.8-3.3-5-6-5.3V95h-.7C79 95 75.5 88.3 75 79z" fill="#4E7CB2"/></svg>ВКонтакте</a>
-    <a class="social social--tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 180 150" aria-hidden="true"><path d="M8 18a10 10 0 0 1 10-10h40l12 12h92a10 10 0 0 1 10 10v100a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10z" fill="#EB4797"/><rect x="24" y="26" width="132" height="50" rx="3" fill="#fff"/><path d="M4 50a10 10 0 0 1 10-10h152a10 10 0 0 1 10 10l-6 88a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#EFAED7"/><circle cx="90" cy="92" r="24" fill="#fff"/><path d="M78 91.5l22-8.5c1-.4 2 .3 1.7 1.8l-3.7 17.6c-.3 1.2-1 1.5-2 1l-5.6-4.2-2.7 2.6c-.3.3-.6.5-1.2.5l.4-5.8 10.5-9.5c.5-.4-.1-.6-.7-.2l-13 8.2-5.6-1.7c-1.2-.4-1.2-1.2.2-1.8z" fill="#EFAED7"/></svg>Telegram</a>
+<section class="contacts reveal" id="contacts">
+  <div class="contacts__info">
+    <h2 class="contacts__title">Обсудим ваш проект?</h2>
+    <p>Если нужен сайт, лендинг, анимация или презентация — расскажите о задаче.</p>
+    <p>Я открыта к сотрудничеству и новым интересным проектам.</p>
+    <p>Заполните форму, и я свяжусь с вами, или напишите мне напрямую:</p>
+    <div class="contacts__links">
+      <a class="btn-line" href="https://t.me/" target="_blank" rel="noopener">telegram</a>
+      <a class="btn-line" href="mailto:ekaterinaparonko@mail.ru">почта</a>
+    </div>
   </div>
-  <form class="form reveal">
-    <h2>Расскажите о задаче, а я отвечу в течение дня</h2>
-    <div class="form__row">
-      <label class="field"><span>Как к вам обращаться?</span><input name="name" placeholder="Имя" required autocomplete="name"></label>
-      <label class="field"><span>Telegram или email</span><input name="contact" placeholder="@username" required></label>
-      <label class="field"><span>Тип проекта</span><select name="type"><option value="">Выберите тип</option><option>Лендинг</option><option>Многостраничный сайт</option><option>Интернет-магазин</option><option>Редизайн</option></select></label>
-    </div>
-    <div class="form__row">
-      <label class="field field--wide"><span>Что нужно сделать?</span><input name="task" placeholder="Кратко опишите проект, сроки и бюджет" required></label>
-      <button class="btn-submit" type="submit">ОТПРАВИТЬ</button>
-    </div>
+  <form class="form">
+    <label class="field"><span class="sr-only">Имя</span><input name="name" placeholder="Имя" required autocomplete="name"></label>
+    <label class="field"><span class="sr-only">Email, telegram или телефон</span><input name="contact" placeholder="Email, telegram или телефон" required></label>
+    <label class="field"><span class="sr-only">Сообщение</span><textarea name="message" rows="3" placeholder="Сообщение (по желанию)"></textarea></label>
+    <button class="btn-send" type="submit">Отправить <svg viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8h25M19 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p class="form__ok" aria-live="polite"></p>
   </form>
 </section>
@@ -151,6 +151,6 @@
   <button class="to-top" type="button"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3.5 8.5 9 3l5.5 5.5" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>НАВЕРХ</button>
 </footer>
 </div>
-<script src="js/main.js?v=202612131232"></script>
+<script src="js/main.js?v=202612131234"></script>
 </body>
 </html>

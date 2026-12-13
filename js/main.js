@@ -26,7 +26,7 @@ if (form) {
   form.addEventListener('submit', e => {
     e.preventDefault();
     const d = new FormData(form);
-    const body = `Имя: ${d.get('name')}\nКонтакт: ${d.get('contact')}\nТип проекта: ${d.get('type') || 'не выбран'}\nЗадача: ${d.get('task')}`;
+    const body = `Имя: ${d.get('name')}\nКонтакт: ${d.get('contact')}\nСообщение: ${d.get('message') || '—'}`;
     window.location.href = 'mailto:ekaterinaparonko@mail.ru?subject=' +
       encodeURIComponent('Заявка с сайта-портфолио') + '&body=' + encodeURIComponent(body);
     form.querySelector('.form__ok').textContent = 'Спасибо! Откроется почта с готовым письмом.';

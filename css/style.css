@@ -169,35 +169,36 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card .browser img { display: block; width: 100%; height: auto; }
 
 /* ---------- contacts ---------- */
-.contacts { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: center; margin-top: 120px; min-height: 420px; }
-.socials { grid-column: 1 / 5; position: relative; height: 420px; }
-.social { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; transition: transform .25s; }
-.social svg { width: 180px; height: 150px; filter: drop-shadow(0 10px 16px rgba(20,20,20,.14)); }
-.social--vk { left: 20px; top: 10px; transform: rotate(-6deg); }
-.social--tg { left: 210px; top: 210px; transform: rotate(5deg); }
-.social:hover { transform: rotate(0) scale(1.06); }
+.contacts {
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap);
+  margin-top: 120px; border: 2px solid var(--blue); border-radius: 28px; overflow: hidden; background: var(--white);
+}
+.contacts__info { grid-column: 1 / 6; padding: 56px 0 56px 56px; display: flex; flex-direction: column; }
+.contacts__title { font-weight: 600; font-size: 44px; line-height: 1.1; color: var(--blue); margin-bottom: 28px; }
+.contacts__info p { font-size: 20px; line-height: 1.5; max-width: 520px; }
+.contacts__info p + p { margin-top: 14px; }
+.contacts__links { display: flex; gap: 16px; margin-top: auto; padding-top: 36px; }
+.btn-line { border: 2px solid var(--blue); color: var(--blue); border-radius: 14px; padding: 12px 26px; font-size: 18px; font-weight: 500; transition: background .2s, color .2s; }
+.btn-line:hover { background: var(--blue); color: var(--white); }
 .form {
   grid-column: 6 / 13; background: var(--blue); color: var(--white);
-  border-radius: 28px; padding: 42px; box-shadow: 0 20px 40px rgba(32, 63, 154, .25);
+  padding: 56px 56px 48px calc(56px + var(--gap)); margin-left: calc(-1 * var(--gap));
+  display: flex; flex-direction: column;
 }
-.form h2 { font-weight: 600; font-size: 24px; margin-bottom: 22px; }
-.form__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.form__row + .form__row { margin-top: 18px; }
-.field { display: flex; flex-direction: column; gap: 10px; }
-.field--wide { grid-column: span 2; }
-.field span { font-weight: 600; font-size: 15px; color: var(--sky); }
-.field input, .field select {
-  height: 50px; border: 0; border-radius: 12px; padding: 0 16px; background: var(--white); color: var(--ink); font-size: 15px;
-  outline: 2px solid transparent; transition: outline-color .2s;
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.field { display: block; }
+.field input, .field textarea {
+  width: 100%; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.45); border-radius: 0;
+  color: var(--white); font: inherit; font-size: 20px; padding: 26px 0 16px; resize: none;
 }
-.field input:focus, .field select:focus { outline-color: var(--pink); }
-.field select { appearance: none; background: var(--white) url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23203F9A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center; cursor: pointer; }
-.btn-submit {
-  align-self: end; height: 50px; border: 0; border-radius: 999px; cursor: pointer;
-  background: var(--pink); color: var(--white);
-  font-family: var(--f-mono); font-weight: 700; font-size: 15px; letter-spacing: .06em; transition: background .2s, transform .2s;
+.field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,.6); }
+.field input:focus, .field textarea:focus { outline: none; border-bottom-color: var(--white); }
+.btn-send {
+  align-self: flex-start; margin-top: 56px; display: inline-flex; align-items: center; gap: 14px;
+  background: none; border: 0; color: var(--white); font: inherit; font-size: 22px; font-weight: 500; cursor: pointer;
 }
-.btn-submit:hover { background: #d63682; transform: translateY(-2px); }
+.btn-send svg { width: 28px; height: 16px; transition: transform .2s; }
+.btn-send:hover svg { transform: translateX(6px); }
 .form__ok { margin-top: 16px; font-weight: 600; color: var(--sky); min-height: 1.2em; }
 
 /* ---------- footer ---------- */
@@ -286,17 +287,15 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .burger { display: block; }
   .btn-contact { display: none; }
   .hero, .about__row, .card__body, .case__head, .contacts { grid-template-columns: 1fr; }
+  .contacts__info { padding: 40px 32px; }
+  .form { margin-left: 0; padding: 40px 32px; }
   .card__text, .card__shot { grid-column: 1 / -1; }
   .card__body { row-gap: 28px; align-content: start; }
   .btn-case { margin-top: 24px; }
-  .hero__text, .hero__photo, .stats, .facts, .case__intro, .meta, .socials, .form { grid-column: 1 / -1; }
+  .hero__text, .hero__photo, .stats, .facts, .case__intro, .meta, .contacts__info, .form { grid-column: 1 / -1; }
   .hero { padding-top: 48px; gap: 72px; }
   .hero__photo { justify-self: center; width: min(360px, 80%); }
   .facts { margin-top: 36px; }
-  .socials { height: 240px; }
-  .social svg { width: 130px; height: 110px; }
-  .social--tg { left: 190px; top: 70px; }
-  .form { margin-top: 24px; }
   .paper { padding: 40px 32px; }
   .sec { grid-template-columns: 1fr; row-gap: 20px; }
   .sec__head, .sec__body { grid-column: 1 / -1; }
@@ -314,9 +313,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .stat, .num { min-height: 0; gap: 12px; }
   .card__tab { height: 44px; border-radius: 12px 12px 0 0; }
   .stack { --stick: 88px; }
-  .form { padding: 28px 20px; }
-  .form__row { grid-template-columns: 1fr; }
-  .field--wide { grid-column: auto; }
+  .contacts__info, .form { padding: 32px 22px; }
+  .contacts__title { font-size: 34px; }
   .footer { flex-direction: column; align-items: flex-start; padding: 24px; }
   .tabs { padding: 0 8px; gap: 6px; }
   .tabs a { font-size: 0; }
