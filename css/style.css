@@ -170,7 +170,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   /* row 1: big title across the folder; row 2: text bottom-left, screenshot centred on the right */
   display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto 1fr; column-gap: var(--gap); row-gap: 32px;
   padding-top: 40px; padding-bottom: 48px; container-type: inline-size;
-  box-shadow: 0 -14px 18px -16px rgba(20, 20, 20, .16); /* shadow only above the folder, none on the sides */
 }
 /* project name in the same «selection» frame as the section headings; coloured box (sky, or rose on the sky folder), black text, black frame so it reads on every folder.
    One line always: «Неожиданный поворот» incl. padding is ~11.6em wide */
