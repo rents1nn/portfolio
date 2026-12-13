@@ -339,7 +339,18 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .section-head:not(.section-head--left) { margin: 72px 0 48px; }
 }
 @media (max-width: 640px) {
-  .inner { padding-left: 20px; padding-right: 20px; }
+  /* phone grid: 6 columns, 20px margins, 16px gutters. Containers (nav, folders, footer)
+     bleed 12px into the margin so everything inside them starts on the 20px grid line */
+  :root { --m: 20px; --bleed: 12px; }
+  .page { padding-left: calc(var(--m) - var(--bleed)); padding-right: calc(var(--m) - var(--bleed)); }
+  .inner, .hero { padding-left: var(--bleed); padding-right: var(--bleed); }
+  .nav { padding-left: calc(var(--bleed) - 1px); padding-right: calc(var(--bleed) - 1px); }
+  /* case button spans 4 of 6 columns */
+  .btn-case { width: calc((100% - 80px) / 6 * 4 + 48px); justify-content: center; }
+  /* blocks inside a grid container are inset by one gutter (16px) */
+  .paper { padding: 32px 16px; }
+  .skill, .skills--lists .skill--list { padding-left: 16px; padding-right: 16px; }
+  .num { padding-left: 16px; padding-right: 16px; }
   .logo span { font-size: 16px; }
   /* phone hero: portrait on top, then the big name across the full width */
   /* phone grid: 6 columns, 16px gutters; portrait spans the middle 4, text spans all 6 */
@@ -356,7 +367,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .stat, .num { min-height: 0; gap: 12px; }
   .card__tab { height: 44px; border-radius: 12px 12px 0 0; }
   .stack { --stick: 88px; }
-  .footer { grid-template-columns: 1fr; gap: 24px; padding: 40px 0 88px; }
+  .footer { grid-template-columns: 1fr; gap: 24px; padding: 40px var(--bleed) 88px; }
   .footer__title { font-size: 34px; }
   .footer__side { align-items: flex-start; }
   .tabs { padding: 0 8px; gap: 6px; }
