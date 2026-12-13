@@ -254,7 +254,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
 .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; }
 .pg { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; flex: none; cursor: pointer; transition: transform .2s; }
 .pg svg { width: 40px; height: 40px; }
-.pg--side { background: #fff; color: var(--c); }
+.pg--side { background: var(--ink); color: #fff; box-shadow: 0 0 0 3px #fff; }
 .pg--top { background: none; border: 3px solid #fff; color: #fff; }
 .pg:hover { transform: scale(1.08); }
 .pg:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
