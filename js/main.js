@@ -11,8 +11,14 @@ if (burger) {
 }
 
 // "Наверх"
-document.querySelectorAll('.to-top, .pg--top').forEach(b =>
+document.querySelectorAll('.scroll-top, .pg--top').forEach(b =>
   b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })));
+
+const up = document.querySelector('.scroll-top');
+if (up) {
+  const toggleUp = () => up.classList.toggle('is-visible', window.scrollY > window.innerHeight * .6);
+  window.addEventListener('scroll', toggleUp, { passive: true }); toggleUp();
+}
 
 // Appear on scroll
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {

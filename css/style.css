@@ -73,7 +73,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero__bio { margin-top: 32px; font-size: 20px; line-height: 1.5; max-width: 560px; }
 .hero__photo { grid-column: 8 / 13; justify-self: end; position: relative; width: 400px; max-width: 100%; }
 .photo-frame { position: relative; background: var(--sky); padding: 10px; border: 2px solid var(--blue); }
-.photo-frame img { width: 100%; height: auto; aspect-ratio: 380 / 460; object-fit: cover; }
+.photo-frame img { width: 100%; height: auto; aspect-ratio: 380 / 460; object-fit: cover; object-position: 40% center; }
 .handle { position: absolute; width: 10px; height: 10px; background: var(--white); border: 1.5px solid var(--blue); }
 .handle--tl { left: -6px; top: -6px; } .handle--tr { right: -6px; top: -6px; }
 .handle--bl { left: -6px; bottom: -6px; } .handle--br { right: -6px; bottom: -6px; }
@@ -84,9 +84,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .float-folder--2 { left: -90px; top: 46%; animation-delay: -1.5s; }
 .float-folder--3 { right: -60px; bottom: 30px; animation-delay: -3s; }
 @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-.cursor-tag { position: absolute; left: -40px; bottom: -44px; display: flex; flex-direction: column; gap: 2px; }
-.cursor-tag svg { width: 16px; height: 16px; }
-.cursor-tag b { margin-left: 10px; font-size: 13px; font-weight: 600; background: var(--blue); color: var(--white); padding: 4px 12px; border-radius: 999px; }
 
 /* ---------- selection heading ---------- */
 .sel {
@@ -228,15 +225,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer__links { display: flex; gap: 28px; font-family: var(--f-mono); font-weight: 700; font-size: 13px; letter-spacing: .06em; }
 .footer__links a:hover { color: var(--rose); }
 .footer__copy { font-family: var(--f-mono); font-size: 13px; color: var(--rose); letter-spacing: .04em; }
-.to-top {
-  display: inline-flex; align-items: center; gap: 14px;
-  background: var(--rose); color: var(--blue); border: 0; cursor: pointer;
-  font-family: var(--f-mono); font-weight: 700; font-size: 16px; letter-spacing: .06em;
-  padding: 8px 28px 8px 8px; border-radius: 999px; transition: transform .2s;
+/* floating "up" button, bottom-left, appears after the first screen */
+.scroll-top {
+  position: fixed; left: 40px; bottom: 40px; z-index: 50; width: 68px; height: 68px; border-radius: 50%;
+  display: grid; place-items: center; border: 0; cursor: pointer; background: var(--pink); color: #fff;
+  opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .3s, visibility .3s, transform .3s;
 }
-.to-top i { width: 44px; height: 44px; border-radius: 50%; background: var(--white); display: grid; place-items: center; }
-.to-top svg { width: 18px; height: 18px; }
-.to-top:hover { transform: translateY(-3px); }
+.scroll-top svg { width: 30px; height: 30px; }
+.scroll-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.scroll-top:hover { transform: translateY(-3px); }
+@media (max-width: 640px) { .scroll-top { left: 8px; bottom: 8px; width: 44px; height: 44px; } .scroll-top svg { width: 22px; height: 22px; } }
 
 /* ---------- case page ---------- */
 .tabs { display: flex; gap: 12px; margin-top: 32px; padding: 0 16px; }
