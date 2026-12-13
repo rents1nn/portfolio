@@ -49,10 +49,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .logo { display: flex; align-items: center; gap: 12px; font-family: var(--f-head); font-weight: 700; font-size: 20px; letter-spacing: .01em; }
 .logo svg { width: 30px; height: 24px; }
-.nav__links { display: flex; gap: 6px; }
+.nav__links { display: flex; justify-content: space-between; width: 400px; margin-right: 35px; } /* same width and edges as the hero photo frame: 52px from the grid edge minus nav padding and border */
 .nav__links a {
   font-family: var(--f-mono); font-weight: 700; font-size: 13px; letter-spacing: .04em;
-  padding: 9px 14px; color: var(--ink); transition: color .2s;
+  padding: 9px 0; color: var(--ink); transition: color .2s;
 }
 .nav__links a:hover { color: #C2185B; }
 .btn-contact {
@@ -272,7 +272,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .page { padding: 16px 20px 0; }
   .inner { padding-left: 32px; padding-right: 32px; }
   .nav__links { display: none; }
-  .nav.is-open .nav__links { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: calc(100% + 8px); background: var(--white); border-radius: 20px; padding: 12px; box-shadow: 0 12px 30px rgba(20,20,20,.12); }
+  .nav.is-open .nav__links { display: flex; flex-direction: column; width: auto; margin-right: 0; position: absolute; left: 0; right: 0; top: calc(100% + 8px); background: var(--white); border-radius: 20px; padding: 12px; box-shadow: 0 12px 30px rgba(20,20,20,.12); }
   .burger { display: block; }
   .btn-contact { display: none; }
   .skills__label, .skills__grid { grid-column: 1 / -1; }
