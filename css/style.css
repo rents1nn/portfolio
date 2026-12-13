@@ -229,7 +229,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .case__title { font-family: var(--f-head); font-weight: 700; font-size: min(calc(var(--ts) * 1px), calc(var(--ts) * 100vw / 1440)); line-height: .9; }
 .case__sub { margin-top: 48px; font-weight: 600; font-size: 30px; }
 .case__desc { margin-top: 20px; font-size: 22px; line-height: 1.5; max-width: 612px; }
-.meta { grid-column: 8 / 13; margin-top: 16px; }
+.meta { grid-column: 8 / 13; margin-top: 16px; margin-left: 48px; }
 .meta div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 18px 0; border-bottom: 1.5px solid var(--rule, rgba(255,255,255,.4)); }
 .meta dt { font-family: var(--f-mono); font-weight: 700; font-size: 15px; letter-spacing: .06em; flex: none; }
 .meta dd { font-weight: 600; font-size: 22px; text-align: right; }
@@ -292,7 +292,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .paper { padding: 40px 32px; }
   .sec { grid-template-columns: 1fr; row-gap: 20px; }
   .sec__head, .sec__body { grid-column: 1 / -1; }
-  .meta { margin-top: 40px; }
+  .meta { margin-top: 40px; margin-left: 0; }
   .case__title { font-size: min(calc(var(--ts) * 1px), calc(var(--ts) * 160vw / 1440)); }
 }
 @media (max-width: 640px) {
