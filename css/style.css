@@ -188,16 +188,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   margin-top: 120px; scroll-margin-top: 110px; position: relative;
   background: var(--pink); color: #fff;
   box-shadow: 0 0 0 100vmax var(--pink); clip-path: inset(0 -100vmax);
-  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; column-gap: 72px;
   padding: 36px 96px 36px 0; font-size: 18px; font-weight: 500; /* right: room for the floating "up" button */
 }
 .footer a { transition: opacity .2s; }
 .footer a:hover { opacity: .7; }
 .footer__info { display: flex; flex-direction: column; gap: 8px; }
-.footer__folder { width: 96px; height: 76px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-.footer__folder path { transition: fill .3s; }
-.footer__folder:hover path:first-child { fill: var(--blue); }
-.footer__folder:hover path:last-child { fill: var(--sky); }
+.footer__title { font-family: var(--f-head); font-weight: 700; font-size: 44px; line-height: 1; text-transform: uppercase; max-width: 6.5em; }
 .footer__side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .footer__soc { display: flex; gap: 20px; }
 .footer__copy { font-size: 15px; }
@@ -308,7 +305,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .card__tab { height: 44px; border-radius: 12px 12px 0 0; }
   .stack { --stick: 88px; }
   .footer { grid-template-columns: 1fr; gap: 24px; padding: 40px 0 88px; }
-  .footer__folder { position: static; transform: none; }
+  .footer__title { font-size: 34px; }
   .footer__side { align-items: flex-start; }
   .tabs { padding: 0 8px; gap: 6px; }
   .tabs a { font-size: 0; }
