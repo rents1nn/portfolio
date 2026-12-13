@@ -319,6 +319,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .btn-case { margin-top: 24px; }
   .card__shot { align-items: flex-start; justify-content: flex-start; }
   .hero__text, .hero__photo, .stats, .facts, .case__intro, .meta { grid-column: 1 / -1; }
+  /* floating folders around the portrait only on desktop */
+  .float-folder { display: none; }
   /* tablet hero: narrower text on the left, framed portrait on the right */
   .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding-top: 64px; column-gap: 32px; }
   .hero__text { grid-column: 1; text-align: left; justify-self: stretch; }
