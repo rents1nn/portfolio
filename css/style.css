@@ -125,12 +125,23 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- folder cards (home) ---------- */
 .stack { display: flex; flex-direction: column; }
-.card { --c: var(--pink); --t: var(--ink); position: relative; margin-top: -70px; }
-.card:first-child { margin-top: 0; }
-.card__tab { width: 280px; max-width: 40%; height: 52px; background: var(--c); border-radius: 18px 18px 0 0; margin-left: min(var(--tab, 0px), calc(100% - min(280px, 40%))); }
+/* Stacked folders: every card sticks under the nav, the next one slides over it.
+   Tabs sit in five slots, so the tabs of covered folders line up in one row. */
+.stack { --stick: 104px; }
+.card {
+  --c: var(--pink); --t: var(--ink);
+  position: sticky; top: var(--stick);
+  height: calc(100vh - var(--stick)); height: calc(100svh - var(--stick));
+  display: flex; flex-direction: column;
+}
+.card__tab {
+  --tw: calc((100% - 4 * 12px) / 5);
+  flex: none; width: var(--tw); height: 52px; background: var(--c); border-radius: 18px 18px 0 0;
+  margin-left: calc(var(--i, 0) * (var(--tw) + 12px));
+}
 .card__body {
   position: relative; background: var(--c); color: var(--t);
-  border-radius: 28px; margin-top: -20px; min-height: 440px;
+  border-radius: 28px; margin-top: -20px; flex: 1; min-height: 0;
   display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap);
   padding-top: 44px; padding-bottom: 48px;
   box-shadow: 0 -10px 30px rgba(20, 20, 20, .08);
@@ -140,10 +151,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card__title { font-family: var(--f-head); font-weight: 700; font-size: min(52px, 100cqi / 9.9); line-height: 1; white-space: nowrap; }
 .card__sub { margin-top: auto; padding-top: 28px; font-weight: 600; font-size: 20px; }
 .card__desc { margin-top: 12px; font-size: 20px; line-height: 1.45; opacity: .9; max-width: 500px; }
-.card__media { grid-column: 7 / 13; display: flex; flex-direction: column; align-items: flex-end; gap: 24px; }
+.card__media { grid-column: 7 / 13; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .card__shot { align-self: stretch; }
-/* the next folder overlaps 70px: keep 48px visible under the button, as on the last card */
-.card:not(:last-child) .card__body { padding-bottom: calc(48px + 70px); }
 .card:hover .browser { transform: translateY(-6px) rotate(-.5deg); }
 
 .browser { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(20, 20, 20, .18); transition: transform .35s; }
@@ -275,7 +284,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .hero { padding-top: 48px; gap: 72px; }
   .hero__photo { justify-self: center; width: min(360px, 80%); }
   .facts { margin-top: 36px; }
-  .card__body { row-gap: 24px; }
+  .card__body { row-gap: 24px; align-content: start; }
   .card__media { flex-direction: column-reverse; }
   /* description spans 9 of 12 grid columns, leaving the last 3 for the arrow */
   .card__desc { max-width: calc((100% + var(--gap)) * 9 / 12 - var(--gap)); }
@@ -300,9 +309,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .sel { font-size: 32px; }
   .stats, .nums { grid-template-columns: 1fr; }
   .stat, .num { min-height: 0; gap: 12px; }
-  .card { margin-top: -60px; }
-  .card:not(:last-child) .card__body { padding-bottom: calc(48px + 60px); }
-  .card__tab { width: 160px; }
+  .card__tab { height: 44px; border-radius: 12px 12px 0 0; }
+  .stack { --stick: 88px; }
   .form { padding: 28px 20px; }
   .form__row { grid-template-columns: 1fr; }
   .field--wide { grid-column: auto; }
@@ -327,3 +335,9 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
 /* ---------- video ---------- */
 .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b1530; box-shadow: 0 18px 40px rgba(20, 20, 20, .18); }
 .sec__body figure + figure { margin-top: 32px; }
+
+/* very short screens: a folder would not fit, so the stack falls back to a plain list */
+@media (max-height: 620px) {
+  .card { position: relative; top: auto; height: auto; }
+  .card + .card { margin-top: 24px; }
+}
