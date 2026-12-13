@@ -101,12 +101,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sel::after { right: calc(var(--dot, 16px) / -2 - 1.5px); bottom: calc(var(--dot, 16px) / -2); }
 
 /* ---------- skills ---------- */
-.skills { border: 1px solid #F3C6DE; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); background: #FDEFF6; border-radius: 28px; padding-top: 48px; padding-bottom: 56px; scroll-margin-top: 110px; }
+.skills { position: relative; margin-top: 52px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); background: var(--rose); border-radius: 28px 0 28px 28px; padding-top: 48px; padding-bottom: 56px; scroll-margin-top: 110px; }
+/* folder tab on the right, like the project folders */
+.skills::before { content: ''; position: absolute; right: 0; bottom: 100%; width: 20%; height: 40px; background: var(--rose); border-radius: 18px 18px 0 0; }
 .skills__grid { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: calc(var(--gap) * 2); row-gap: 36px; }
 .skill { grid-column: span 2; }
 .skill--list { grid-column: span 2; }
 .bars li { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-.bar { flex: none; position: relative; width: 96px; height: 34px; border: 1.5px solid var(--ink); background: linear-gradient(90deg, var(--rose) var(--p), #fff var(--p)); display: grid; place-items: center; }
+.bar { flex: none; position: relative; width: 96px; height: 34px; border: 1.5px solid var(--ink); background: linear-gradient(90deg, var(--pink) var(--p), #fff var(--p)); display: grid; place-items: center; }
 .bar b { font-family: var(--f-mono); font-size: 14px; }
 .skill h3 { font-weight: 600; font-size: 22px; }
 .skill h3 span { font-family: var(--f-mono); font-size: 16px; color: var(--blue); margin-right: 6px; }
