@@ -136,7 +136,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- section head ---------- */
 .section-head { display: flex; justify-content: flex-end; align-items: flex-start; gap: 14px; margin: 120px 0 60px; }
 .section-head .sel { font-size: clamp(56px, 7vw, 96px); padding: 4px 22px 10px; }
-.section-head--left { justify-content: flex-start; scroll-margin-top: 110px; }
+.section-head--left { justify-content: flex-start; margin-top: 16px; scroll-margin-top: 110px; }
 .section-head .count { font-family: var(--f-mono); font-weight: 700; font-size: 16px; color: var(--blue); }
 #cases, #contacts { scroll-margin-top: 110px; }
 
