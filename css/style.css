@@ -122,8 +122,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skills__big { font-family: var(--f-head); font-weight: 700; font-size: 36px !important; line-height: 1; text-transform: uppercase; color: var(--ink); padding-bottom: 14px; }
 .skill ul { list-style: none; margin-top: 4px; font-size: 17px; line-height: 1.4; }
 .skill ul li { padding: 11px 0; border-bottom: 1px solid rgba(20, 20, 20, .15); }
+/* lists folder: each column sits on its own white card so the columns never run together */
+.skills--lists .skill--list { background: var(--white); border-radius: 20px; padding: 24px 24px 18px; }
+.skills--lists .skills__big { font-size: 28px !important; padding-bottom: 8px; }
+.skill ul li:last-child { border-bottom: 0; }
+.skill ul li { color: rgba(20, 20, 20, .85); }
+/* coding: languages as tags, not one more list */
+.skills--lists .skill--list:last-child ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.skills--lists .skill--list:last-child li { padding: 6px 14px; border: 1.5px solid var(--ink); border-radius: 999px; font-family: var(--f-mono); font-weight: 700; font-size: 14px; }
 .bars li { display: flex; align-items: center; gap: 14px; }
-.bar { flex: none; width: 88px; height: 14px; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; background: linear-gradient(90deg, var(--white) var(--p), transparent var(--p)); display: grid; place-items: center; }
+.bar { flex: none; width: 88px; height: 14px; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; background: linear-gradient(90deg, var(--pink) var(--p), transparent var(--p)); display: grid; place-items: center; }
 .bar b { font-family: var(--f-mono); font-size: 13px; }
 /* ---------- about ---------- */
 .about { background: var(--white); border-radius: 28px; padding-top: 40px; padding-bottom: 48px; scroll-margin-top: 110px; }
