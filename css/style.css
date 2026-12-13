@@ -142,25 +142,28 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card__body {
   position: relative; background: var(--c); color: var(--t);
   border-radius: 28px; margin-top: -20px; flex: 1; min-height: 0;
-  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap);
-  padding-top: 44px; padding-bottom: 48px;
+  /* text on top (arrow on its right), screenshot fills the rest of the folder */
+  display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; row-gap: 24px;
+  padding-top: 44px; padding-bottom: 40px;
   box-shadow: 0 -10px 30px rgba(20, 20, 20, .08);
 }
-.card__text { grid-column: 1 / 6; display: flex; flex-direction: column; container-type: inline-size; }
+.card__text { display: flex; flex-direction: column; container-type: inline-size; }
 /* one line always: sized so the longest name («Неожиданный поворот», ~9.75em wide) fits the column */
 .card__title { font-family: var(--f-head); font-weight: 700; font-size: min(52px, 100cqi / 9.9); line-height: 1; white-space: nowrap; }
-.card__sub { margin-top: auto; padding-top: 28px; font-weight: 600; font-size: 20px; }
-.card__desc { margin-top: 12px; font-size: 20px; line-height: 1.45; opacity: .9; max-width: 500px; }
-.card__media { grid-column: 7 / 13; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.card__shot { align-self: stretch; }
-.card:hover .browser { transform: translateY(-6px) rotate(-.5deg); }
+.card__sub { padding-top: 20px; font-weight: 600; font-size: 20px; }
+/* description spans 9 of 12 grid columns, the last 3 are for the arrow */
+.card__desc { margin-top: 12px; font-size: 20px; line-height: 1.45; opacity: .9; max-width: calc((100% + var(--gap)) * 9 / 12 - var(--gap)); }
+.card__media { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 24px; min-height: 0; }
+.card__go { margin-top: -96px; }
+.card__shot { align-self: stretch; flex: 1; min-height: 0; display: flex; }
+.card .browser { flex: 1; display: flex; flex-direction: column; }
 
 .browser { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(20, 20, 20, .18); transition: transform .35s; }
 .browser__bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 14px; background: #fff; border-bottom: 1px solid #eee; }
 .browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; }
 .browser__bar i:nth-child(2) { background: #FEBC2E; } .browser__bar i:nth-child(3) { background: #28C840; }
 .browser__bar s { flex: 0 1 280px; height: 12px; margin: 0 auto; border-radius: 6px; background: #EEE; }
-.card .browser img { width: 100%; height: 298px; object-fit: cover; object-position: top; }
+.card .browser img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: left top; }
 
 /* ---------- contacts ---------- */
 .contacts { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: center; margin-top: 120px; min-height: 420px; }
@@ -279,17 +282,11 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .nav.is-open .nav__links { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: calc(100% + 8px); background: var(--white); border-radius: 20px; padding: 12px; box-shadow: 0 12px 30px rgba(20,20,20,.12); }
   .burger { display: block; }
   .btn-contact { display: none; }
-  .hero, .about__row, .card__body, .case__head, .contacts { grid-template-columns: 1fr; }
-  .hero__text, .hero__photo, .stats, .facts, .card__text, .card__media, .case__intro, .meta, .socials, .form { grid-column: 1 / -1; }
+  .hero, .about__row, .case__head, .contacts { grid-template-columns: 1fr; }
+  .hero__text, .hero__photo, .stats, .facts, .case__intro, .meta, .socials, .form { grid-column: 1 / -1; }
   .hero { padding-top: 48px; gap: 72px; }
   .hero__photo { justify-self: center; width: min(360px, 80%); }
   .facts { margin-top: 36px; }
-  .card__body { row-gap: 24px; align-content: start; }
-  .card__media { flex-direction: column-reverse; }
-  /* description spans 9 of 12 grid columns, leaving the last 3 for the arrow */
-  .card__desc { max-width: calc((100% + var(--gap)) * 9 / 12 - var(--gap)); }
-  .card__go { margin-top: -96px; }
-  .card .browser img { height: auto; }
   .socials { height: 240px; }
   .social svg { width: 130px; height: 110px; }
   .social--tg { left: 190px; top: 70px; }
