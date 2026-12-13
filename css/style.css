@@ -128,7 +128,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skill ul li:last-child { border-bottom: 0; }
 .skill ul li { color: rgba(20, 20, 20, .85); }
 /* coding: languages as tags, not one more list */
-.skills--lists .skill--list:last-child ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.skills--lists .skill--list:last-child ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.skills__sub { margin-top: 18px; font-family: var(--f-mono); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #C2185B; }
 .skills--lists .skill--list:last-child li { padding: 6px 14px; border: 1.5px solid var(--ink); border-radius: 999px; font-family: var(--f-mono); font-weight: 700; font-size: 14px; }
 .bars li { display: flex; align-items: center; gap: 14px; }
 .bar { flex: none; width: 88px; height: 14px; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; background: linear-gradient(90deg, var(--pink) var(--p), transparent var(--p)); display: grid; place-items: center; }
