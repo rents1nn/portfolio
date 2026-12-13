@@ -35,7 +35,7 @@ img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 
-.page { max-width: var(--wrap); margin: 0 auto; padding: 24px 40px 40px; }
+.page { max-width: var(--wrap); margin: 0 auto; padding: 24px 40px 0; }
 /* content inside a 1360 frame sits on the 12-col grid: 56px inner padding */
 .inner { padding-left: calc(var(--side) - 40px); padding-right: calc(var(--side) - 40px); }
 
@@ -269,7 +269,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
 @media (max-width: 1200px) {
 }
 @media (max-width: 1024px) {
-  .page { padding: 16px 20px 32px; }
+  .page { padding: 16px 20px 0; }
   .inner { padding-left: 32px; padding-right: 32px; }
   .nav__links { display: none; }
   .nav.is-open .nav__links { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: calc(100% + 8px); background: var(--white); border-radius: 20px; padding: 12px; box-shadow: 0 12px 30px rgba(20,20,20,.12); }
