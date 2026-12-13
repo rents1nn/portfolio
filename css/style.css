@@ -149,8 +149,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding-top: 40px; padding-bottom: 48px; container-type: inline-size;
   box-shadow: 0 -10px 30px rgba(20, 20, 20, .08);
 }
-/* one line always: «Неожиданный поворот» with guillemets is ~10.7em wide */
-.card__title { grid-column: 1 / -1; font-family: var(--f-head); font-weight: 700; font-size: min(104px, 100cqi / 10.8); line-height: .95; white-space: nowrap; letter-spacing: -.01em; }
+/* project name in the same «selection» frame as the section headings; white box so it reads on every folder colour.
+   One line always: «Неожиданный поворот» incl. padding is ~11.6em wide */
+.card__title.sel { grid-column: 1 / -1; justify-self: start; background: var(--white); color: var(--ink); font-size: min(72px, 100cqi / 11.8); line-height: 1.1; white-space: nowrap; padding: 4px .3em 10px; }
 .card__text { grid-column: 1 / 6; align-self: end; display: flex; flex-direction: column; align-items: flex-start; }
 .card__sub {
   font-family: var(--f-mono); font-weight: 700; font-size: 14px; letter-spacing: .06em;
