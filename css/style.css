@@ -296,6 +296,12 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .hero__text, .hero__photo, .stats, .facts, .case__intro, .meta { grid-column: 1 / -1; }
   .hero { padding-top: 48px; gap: 72px; }
   .hero__photo { justify-self: center; width: min(360px, 80%); margin-right: 0; }
+  /* portrait first, then the name block centred */
+  .hero__photo { order: -1; }
+  .hero__text { text-align: center; justify-self: center; }
+  .hero__name { margin-left: 0; }
+  .hero__bio { margin-left: auto; margin-right: auto; }
+  .hero__edu { justify-content: center; margin-left: auto; margin-right: auto; }
   .facts { margin-top: 36px; }
   .paper { padding: 40px 32px; }
   .sec { grid-template-columns: 1fr; row-gap: 20px; }
