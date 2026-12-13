@@ -157,6 +157,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- section head ---------- */
 .section-head { display: flex; justify-content: flex-end; align-items: flex-start; gap: 14px; margin: 120px 0 60px; }
 .section-head .sel { font-size: clamp(56px, 7vw, 96px); padding: 4px 22px 10px; }
+/* «Проекты»: box centred between the skills folder and the first case folder */
+.section-head:not(.section-head--left) { margin: 102px 0 78px; }
 .section-head--left { justify-content: flex-start; margin-top: 16px; scroll-margin-top: 110px; }
 .section-head .count { font-family: var(--f-mono); font-weight: 700; font-size: 16px; color: var(--blue); }
 #cases, #contacts { scroll-margin-top: 110px; }
@@ -334,6 +336,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .card__shot { container-type: normal; }
   .card .browser { width: 100%; }
   .section-head { justify-content: flex-start; margin: 80px 0 40px; }
+  .section-head:not(.section-head--left) { margin: 72px 0 48px; }
 }
 @media (max-width: 640px) {
   .inner { padding-left: 20px; padding-right: 20px; }
