@@ -255,7 +255,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .case { --c: var(--pink); --t: var(--ink); background: var(--c); color: var(--t); border-radius: 0 0 32px 32px; border-top-left-radius: 28px; border-top-right-radius: 28px; margin-top: -2px; padding-top: 64px; padding-bottom: 56px; }
 .case__head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: start; }
 .case__intro { grid-column: 1 / 8; }
-.case__title { font-family: var(--f-head); font-weight: 700; font-size: min(calc(var(--ts) * 1px), calc(var(--ts) * 100vw / 1440)); line-height: .9; }
+.case__title { font-family: var(--f-head); font-weight: 700; font-size: min(calc(var(--ts) * 1px), calc(var(--ts) * 100vw / 1440)); line-height: .9; color: var(--hc, inherit); }
 .case__sub { margin-top: 48px; font-weight: 600; font-size: 30px; color: var(--sub, inherit); }
 .case__desc { margin-top: 20px; font-size: 22px; line-height: 1.5; max-width: 612px; color: var(--sub, inherit); }
 .meta { grid-column: 8 / 13; margin-top: 16px; margin-left: 48px; }
