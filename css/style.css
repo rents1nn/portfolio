@@ -316,14 +316,12 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .btn-case { margin-top: 24px; }
   .card__shot { align-items: flex-start; justify-content: flex-start; }
   .hero__text, .hero__photo, .stats, .facts, .case__intro, .meta { grid-column: 1 / -1; }
-  .hero { padding-top: 88px; gap: 56px; }
-  .hero__photo { justify-self: center; width: min(400px, 84%); margin-right: 0; }
-  /* portrait first, then the name block centred */
-  .hero__photo { order: -1; }
-  /* mobile hero: big left-aligned name that fills the width, text under it */
-  .hero__text { text-align: left; justify-self: stretch; }
-  .hero__name { margin-left: -.04em; font-size: min(19.5vw, 130px); line-height: .86; }
-  .hero__bio { margin-top: 24px; }
+  /* tablet hero: narrower text on the left, framed portrait on the right */
+  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding-top: 64px; column-gap: 32px; }
+  .hero__text { grid-column: 1; text-align: left; justify-self: stretch; }
+  .hero__photo { grid-column: 2; justify-self: end; width: 100%; margin-right: 0; max-width: 100%; }
+  .hero__name { margin-left: -.04em; font-size: min(8.6vw, 88px); line-height: .86; }
+  .hero__bio { margin-top: 24px; font-size: 17px; }
   .facts { margin-top: 36px; }
   .paper { padding: 40px 32px; }
   .sec { grid-template-columns: 1fr; row-gap: 20px; }
@@ -343,9 +341,11 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
 @media (max-width: 640px) {
   .inner { padding-left: 20px; padding-right: 20px; }
   .logo span { font-size: 16px; }
-  .hero__bio { font-size: 17px; }
-  .float-folder svg { width: 60px; height: 48px; }
-  .float-folder--2 { right: -26px; } .float-folder--3 { left: -26px; }
+  /* phone hero: portrait on top, then the big name across the full width */
+  .hero { grid-template-columns: 1fr; padding-top: 48px; row-gap: 40px; }
+  .hero__text, .hero__photo { grid-column: 1; }
+  .hero__photo { order: -1; justify-self: center; width: min(400px, 84%); }
+  .hero__name { font-size: 19.5vw; }
   .sel { font-size: 32px; }
   .stats, .nums, .skills__grid { grid-template-columns: 1fr; }
   .skills__big { font-size: 34px !important; }
