@@ -316,14 +316,14 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .btn-case { margin-top: 24px; }
   .card__shot { align-items: flex-start; justify-content: flex-start; }
   .hero__text, .hero__photo, .stats, .facts, .case__intro, .meta { grid-column: 1 / -1; }
-  .hero { padding-top: 48px; gap: 72px; }
-  .hero__photo { justify-self: center; width: min(360px, 80%); margin-right: 0; }
+  .hero { padding-top: 88px; gap: 56px; }
+  .hero__photo { justify-self: center; width: min(400px, 84%); margin-right: 0; }
   /* portrait first, then the name block centred */
   .hero__photo { order: -1; }
-  .hero__text { text-align: center; justify-self: center; }
-  .hero__name { margin-left: 0; }
-  .hero__bio { margin-left: auto; margin-right: auto; }
-  .hero__edu { justify-content: center; margin-left: auto; margin-right: auto; }
+  /* mobile hero: big left-aligned name that fills the width, text under it */
+  .hero__text { text-align: left; justify-self: stretch; }
+  .hero__name { margin-left: -.04em; font-size: min(19.5vw, 130px); line-height: .86; }
+  .hero__bio { margin-top: 24px; }
   .facts { margin-top: 36px; }
   .paper { padding: 40px 32px; }
   .sec { grid-template-columns: 1fr; row-gap: 20px; }
