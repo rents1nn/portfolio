@@ -302,6 +302,14 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .sec__head, .sec__body { grid-column: 1 / -1; }
   .meta { margin-top: 40px; margin-left: 0; }
   .case__title { font-size: min(calc(var(--ts) * 1px), calc(var(--ts) * 160vw / 1440)); }
+  /* phones and tablets: folders become a plain list, title and screenshot take the full width */
+  .card { position: relative; top: auto; height: auto; }
+  .card + .card { margin-top: 32px; }
+  .card__body { grid-template-rows: auto; }
+  .card__title.sel { grid-column: 1 / -1; margin-top: 0; font-size: 40px; }
+  .card__shot { container-type: normal; }
+  .card .browser { width: 100%; }
+  .section-head { justify-content: flex-start; margin: 80px 0 40px; }
 }
 @media (max-width: 640px) {
   .inner { padding-left: 20px; padding-right: 20px; }
@@ -329,6 +337,8 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .pg { width: 56px; height: 56px; }
   .pg svg { width: 32px; height: 32px; }
   .card__desc { font-size: 18px; }
+  .card__title.sel { font-size: 30px; }
+  .section-head .sel { font-size: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
