@@ -106,8 +106,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skills::before { content: ''; position: absolute; right: 0; bottom: calc(100% - 1px); width: 20%; height: 40px; background: var(--rose); border-radius: 18px 18px 0 0; }
 .skills + .skills { margin-top: 72px; }
 /* the second micro-folder has its tab on the left */
-.skills--lists { border-radius: 0 28px 28px 28px; background: var(--sky); }
-.skills--lists::before { right: auto; left: 0; background: var(--sky); }
+.skills--lists { border-radius: 0 28px 28px 28px; }
+.skills--lists::before { right: auto; left: 0; }
+/* first micro-folder is sky, the second keeps the rose */
+.skills:not(.skills--lists), .skills:not(.skills--lists)::before { background: var(--sky); }
+/* «Навыки» heading in the pink range: rose box, pink frame and dots, black text */
+.sel--pink { background: var(--rose); color: var(--ink); border-color: var(--pink); }
+.sel--pink::before, .sel--pink::after { background: var(--pink); }
 .skills__grid { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: var(--gap); row-gap: 48px; }
 .skill { grid-column: span 2; background: var(--white); border-radius: 20px; padding: 24px 24px 28px; }
 .skill--list { grid-column: span 2; background: none; padding: 0; border-radius: 0; }
