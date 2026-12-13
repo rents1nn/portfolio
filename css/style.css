@@ -174,7 +174,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 18px 40px; border-radius: 999px; transition: transform .2s;
 }
 .btn-case:hover { transform: translateY(-2px); }
-.card__shot { grid-column: 6 / 13; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: flex-end; }
+.card__shot { grid-column: 6 / 13; grid-row: 1 / -1; min-height: 0; container-type: size; display: flex; align-items: flex-end; justify-content: flex-end; }
 /* the whole screenshot stays visible: as large as the cell allows */
 .card .browser { flex: none; width: min(100cqw, 100cqh * var(--r, 2)); }
 
@@ -279,6 +279,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .skills__grid { margin-top: 28px; }
   .hero, .about__row, .card__body, .case__head { grid-template-columns: 1fr; }
   .card__text, .card__shot { grid-column: 1 / -1; }
+  .card__shot { grid-row: auto; }
   .card__body { grid-template-rows: auto auto 1fr; row-gap: 24px; }
   .card__text { align-self: start; }
   .btn-case { margin-top: 24px; }
