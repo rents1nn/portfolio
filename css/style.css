@@ -342,9 +342,10 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .inner { padding-left: 20px; padding-right: 20px; }
   .logo span { font-size: 16px; }
   /* phone hero: portrait on top, then the big name across the full width */
-  .hero { grid-template-columns: 1fr; padding-top: 48px; row-gap: 40px; }
-  .hero__text, .hero__photo { grid-column: 1; }
-  .hero__photo { order: -1; justify-self: center; width: min(400px, 84%); }
+  /* phone grid: 6 columns, 16px gutters; portrait spans the middle 4, text spans all 6 */
+  .hero { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 16px; padding-top: 48px; row-gap: 40px; }
+  .hero__text { grid-column: 1 / -1; }
+  .hero__photo { grid-column: 2 / 6; order: -1; justify-self: stretch; width: auto; }
   .hero__name { font-size: 19.5vw; }
   .sel { font-size: 32px; }
   .stats, .nums, .skills__grid { grid-template-columns: 1fr; }
