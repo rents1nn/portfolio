@@ -43,7 +43,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav {
   position: sticky; top: 16px; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
-  background: var(--white); border-radius: 20px;
+  background: var(--white); border-radius: 20px; border: 1px solid #DADADA;
   padding: 12px 16px 12px 24px;
   box-shadow: 0 6px 24px rgba(20, 20, 20, .06);
 }
@@ -80,9 +80,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .float-folder { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 4px; animation: bob 5s ease-in-out infinite; }
 .float-folder svg { width: 84px; height: 66px; filter: drop-shadow(0 6px 10px rgba(20,20,20,.12)); }
 .float-folder i { font-style: normal; font-family: var(--f-mono); font-size: 10px; background: var(--white); padding: 1px 5px; border: 1px solid var(--ink); }
-.float-folder--1 { left: -70px; top: -40px; transform: rotate(-6deg); }
-.float-folder--2 { left: -90px; top: 46%; animation-delay: -1.5s; }
-.float-folder--3 { right: -60px; bottom: 30px; animation-delay: -3s; }
+.float-folder--1 { left: 12%; top: -46px; }
+.float-folder--2 { right: -52px; top: 58%; animation-delay: -1.5s; }
+.float-folder--3 { left: -48px; bottom: 12px; animation-delay: -3s; }
 @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 
 /* ---------- selection heading ---------- */
@@ -265,7 +265,6 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
 
 /* ---------- responsive ---------- */
 @media (max-width: 1200px) {
-  .float-folder--2 { left: -50px; }
 }
 @media (max-width: 1024px) {
   .page { padding: 16px 20px 32px; }
@@ -297,7 +296,7 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .logo span { font-size: 16px; }
   .hero__bio { font-size: 17px; }
   .float-folder svg { width: 60px; height: 48px; }
-  .float-folder--1 { left: -30px; } .float-folder--2 { left: -40px; } .float-folder--3 { right: -26px; }
+  .float-folder--2 { right: -26px; } .float-folder--3 { left: -26px; }
   .sel { font-size: 32px; }
   .stats, .nums, .skills__grid { grid-template-columns: 1fr; }
   .skills__big { font-size: 34px !important; }
