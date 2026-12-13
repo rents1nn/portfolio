@@ -162,7 +162,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* project name in the same «selection» frame as the section headings; coloured box (sky, or rose on the sky folder), black text, black frame so it reads on every folder.
    One line always: «Неожиданный поворот» incl. padding is ~11.6em wide */
 .card__title.sel::before, .card__title.sel::after { background: var(--ink); }
-.card__title.sel { grid-column: 1 / 6; justify-self: start; background: var(--hl, var(--sky)); color: var(--ink); --dot: max(12px, .3em); border-color: var(--ink); border-width: 0 4px; font-size: min(56px, 100cqi / 21); line-height: 1.1; padding: 4px .3em 10px; }
+.card__title.sel { grid-column: 1 / 6; justify-self: start; margin-top: 56px; background: var(--hl, var(--sky)); color: var(--ink); --dot: max(12px, .3em); border-color: var(--ink); border-width: 0 4px; font-size: min(56px, 100cqi / 21); line-height: 1.1; padding: 4px .3em 10px; }
 .card__text { grid-column: 1 / 6; align-self: end; display: flex; flex-direction: column; align-items: flex-start; }
 .card__sub {
   font-family: var(--f-mono); font-weight: 700; font-size: 14px; letter-spacing: .06em;
