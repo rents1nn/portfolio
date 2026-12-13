@@ -201,10 +201,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .card__desc { margin-top: 20px; font-size: 20px; line-height: 1.45; }
 .btn-case {
-  margin-top: 36px; background: #fff; color: var(--ink); font-weight: 600; font-size: 18px;
-  padding: 18px 40px; border-radius: 999px; transition: transform .2s;
+  /* outline capsule in the mono tag style of the site, colour follows the folder text */
+  display: inline-block; margin-top: 36px; background: transparent; color: var(--t);
+  border: 1.5px solid currentColor; border-radius: 999px; padding: 12px 24px;
+  font-family: var(--f-mono); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
+  transition: background .2s, color .2s;
 }
-.btn-case:hover { transform: translateY(-2px); }
+.btn-case:hover { background: var(--t); color: var(--c); }
 .card__shot { grid-column: 6 / 13; grid-row: 1 / -1; padding-left: calc(var(--side) - 40px - var(--gap)); min-height: 0; container-type: size; display: flex; align-items: flex-end; justify-content: flex-end; }
 /* the whole screenshot stays visible: as large as the cell allows */
 .card .browser { flex: none; width: min(100cqw, 100cqh * var(--r, 2)); }
@@ -346,7 +349,6 @@ figcaption { margin-top: 12px; font-family: var(--f-mono); font-weight: 700; fon
   .inner, .hero { padding-left: var(--bleed); padding-right: var(--bleed); }
   .nav { padding-left: calc(var(--bleed) - 1px); padding-right: calc(var(--bleed) - 1px); }
   /* case button spans 4 of 6 columns */
-  .btn-case { width: calc((100% - 80px) / 6 * 4 + 48px); justify-content: center; }
   /* blocks inside a grid container are inset by one gutter (16px) */
   .paper { padding: 32px 16px; }
   .skill, .skills--lists .skill--list { padding-left: 16px; padding-right: 16px; }
