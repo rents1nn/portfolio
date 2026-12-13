@@ -25,17 +25,3 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries =
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
 }, { threshold: 0.12 }) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('is-in'));
-
-// Feedback form: opens the mail client with the filled-in request
-const form = document.querySelector('.form');
-if (form) {
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const body = `Имя: ${d.get('name')}\nКонтакт: ${d.get('contact')}\nСообщение: ${d.get('message') || '—'}`;
-    window.location.href = 'mailto:ekaterinaparonko@mail.ru?subject=' +
-      encodeURIComponent('Заявка с сайта-портфолио') + '&body=' + encodeURIComponent(body);
-    form.querySelector('.form__ok').textContent = 'Спасибо! Откроется почта с готовым письмом.';
-    form.reset();
-  });
-}
