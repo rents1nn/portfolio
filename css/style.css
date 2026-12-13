@@ -105,7 +105,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skills__label { grid-column: 1 / 4; font-family: var(--f-mono); font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; padding-top: 6px; }
 .skills__grid { grid-column: 4 / 13; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: calc(var(--gap) * 2); row-gap: 36px; }
 .skill { grid-column: span 2; }
-.skill--list { grid-column: span 3; }
+.skill--list { grid-column: span 2; }
+.bars li { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.bar { flex: none; position: relative; width: 96px; height: 34px; border: 1.5px solid var(--ink); background: linear-gradient(90deg, var(--rose) var(--p), transparent var(--p)); display: grid; place-items: center; }
+.bar b { font-family: var(--f-mono); font-size: 14px; }
+.slashes li::before { content: '// '; color: var(--pink); font-family: var(--f-mono); font-weight: 700; }
+.slashes--two { display: grid; grid-template-columns: 1fr 1fr; }
+.skills__note { margin-top: 14px !important; }
 .skill h3 { font-weight: 600; font-size: 22px; }
 .skill h3 span { font-family: var(--f-mono); font-size: 16px; color: var(--blue); margin-right: 6px; }
 .skill p { margin-top: 8px; font-size: 18px; line-height: 1.45; opacity: .85; }
